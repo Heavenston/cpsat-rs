@@ -1,7 +1,7 @@
 use std::env;
 use std::path::PathBuf;
 
-const ORTOOLS_PROTO_VERSION: &str = "9.15";
+const ORTOOLS_PROTO_VERSION: &str = "10.0-rc.1";
 
 fn main() {
     println!("cargo:rustc-env=CPSAT_RS_ORTOOLS_PROTO_VERSION={ORTOOLS_PROTO_VERSION}");
@@ -41,26 +41,37 @@ fn main() {
         });
 
     let ortools_lib = format!("{ortools_prefix}/lib");
+    let ortools_lib_path = PathBuf::from(&ortools_lib);
 
     println!("cargo:rustc-link-search=native={ortools_lib}");
-    println!("cargo:rustc-link-lib=dylib=ortools");
+    // OR-Tools v10.0+ splits CP-SAT into `libortools_core`; v9.x uses monolithic `libortools`.
+    let has_ortools_core = ortools_lib_path.join("libortools_core.dylib").exists()
+        || ortools_lib_path.join("libortools_core.so").exists()
+        || ortools_lib_path.join("ortools_core.lib").exists();
+    if has_ortools_core {
+        println!("cargo:rustc-link-lib=dylib=ortools_core");
+    } else {
+        println!("cargo:rustc-link-lib=dylib=ortools");
+    }
 
     let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
     match target_os.as_str() {
-        "macos" => println!("cargo:rustc-link-lib=dylib=c++"),
+        "macos" => {
+            println!("cargo:rustc-link-lib=dylib=c++");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,{ortools_lib}");
+        }
         "windows" => {}
-        _ => println!("cargo:rustc-link-lib=dylib=stdc++"),
+        _ => {
+            println!("cargo:rustc-link-lib=dylib=stdc++");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,{ortools_lib}");
+        }
     }
 
-    let protobuf_lib = format!("{ortools_prefix}/lib");
-    if PathBuf::from(&protobuf_lib)
-        .join("libprotobuf.dylib")
-        .exists()
-        || PathBuf::from(&protobuf_lib).join("libprotobuf.so").exists()
+    if ortools_lib_path.join("libprotobuf.dylib").exists()
+        || ortools_lib_path.join("libprotobuf.so").exists()
     {
         println!("cargo:rustc-link-lib=dylib=protobuf");
-    }
-    if PathBuf::from("/opt/homebrew/opt/protobuf/lib").exists() {
+    } else if PathBuf::from("/opt/homebrew/opt/protobuf/lib").exists() {
         println!("cargo:rustc-link-search=native=/opt/homebrew/opt/protobuf/lib");
         println!("cargo:rustc-link-lib=dylib=protobuf");
     }

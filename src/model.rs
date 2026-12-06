@@ -721,12 +721,7 @@ impl CpModel {
             vars: e.terms.iter().map(|(v, _)| v.0).collect(),
             coeffs: e.terms.iter().map(|(_, c)| *c).collect(),
             offset: e.constant as f64,
-            scaling_factor: 0.0,
-            domain: vec![],
-            integer_after_offset: 0,
-            integer_scaling_factor: 0,
-            integer_before_offset: 0,
-            scaling_was_exact: false,
+            ..CpObjectiveProto::default()
         });
     }
 
@@ -754,11 +749,7 @@ impl CpModel {
                 .collect(),
             offset: -(e.constant as f64),
             scaling_factor: -1.0,
-            domain: vec![],
-            integer_after_offset: 0,
-            integer_scaling_factor: 0,
-            integer_before_offset: 0,
-            scaling_was_exact: false,
+            ..CpObjectiveProto::default()
         });
     }
 

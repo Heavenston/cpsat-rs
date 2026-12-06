@@ -43,7 +43,7 @@ pub mod params;
 pub mod solver;
 pub mod vars;
 
-#[allow(missing_docs, clippy::pedantic, clippy::all)]
+#[allow(missing_docs, rustdoc::all, clippy::pedantic, clippy::all)]
 pub(crate) mod proto {
     include!(concat!(env!("OUT_DIR"), "/operations_research.sat.rs"));
 }

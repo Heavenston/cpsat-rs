@@ -25,10 +25,10 @@ jobs:
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}
@@ -45,10 +45,10 @@ jobs:
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}
@@ -66,10 +66,10 @@ jobs:
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}

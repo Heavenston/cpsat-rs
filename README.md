@@ -70,7 +70,7 @@ cargo run --example jobshop      # FT06 job shop scheduling (optimal=55)
 - FFI boundary in `src/ffi.rs`: three narrow `unsafe` blocks (C solver call, response slice copy, RAII `free`)
 - No solve cancellation (blocking FFI call)
 - Variable handles are plain indices with no model provenance check
-- Proto files vendored from OR-Tools v9.15
+- Proto files vendored from OR-Tools v10.0-rc.1 (wire- and link-compatible with OR-Tools 9.15 and 10.0)
 
 ## License
 
