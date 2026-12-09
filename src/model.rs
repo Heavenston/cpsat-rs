@@ -185,7 +185,7 @@ impl CpModel {
     /// [`new_bool_var`](Self::new_bool_var) and
     /// [`new_constant`](Self::new_constant), as well as any variables added
     /// directly through [`raw_proto_mut`](Self::raw_proto_mut).
-    pub fn variables(&self) -> impl ExactSizeIterator<Item = IntVar> + DoubleEndedIterator {
+    pub fn variables(&self) -> impl ExactSizeIterator<Item = IntVar> + DoubleEndedIterator + use<> {
         (0..self.next_var_index()).map(IntVar)
     }
 

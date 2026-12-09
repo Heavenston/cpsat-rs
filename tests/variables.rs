@@ -44,3 +44,16 @@ fn variables_usable_in_expressions() {
         assert_eq!(response.value(v), 10);
     }
 }
+
+#[test]
+fn variables_does_not_borrow_the_model() {
+    let mut model = CpModel::new();
+    let x = model.new_int_var(0..=10, "x");
+    for var in model.variables() {
+        model.add_hint(var, 1);
+    }
+    assert_eq!(
+        model.to_proto().solution_hint.as_ref().unwrap().vars,
+        vec![x.index()]
+    );
+}
