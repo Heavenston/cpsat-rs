@@ -1,13 +1,5 @@
 name: CI
 
-# Caller for moorbrook/ci-workflows reusable workflows.
-# Pinned to a specific SHA; bump to roll the upgrade.
-#
-# `prost-build` runs in build.rs and needs `protoc` at compile time
-# (NOT libortools — that's a runtime concern for binaries linking
-# against this crate). Lint/test/xwin each get the apt-install via
-# the reusable workflows' `setup-commands` hook.
-
 on:
   push:
     branches: [main]
@@ -23,20 +15,20 @@ concurrency:
 
 jobs:
   fmt:
-    uses: moorbrook/ci-workflows/.github/workflows/rust-fmt.yml@5a86afac0c5b3cffb844449302f25268a14f6693
+    uses: moorbrook/ci-workflows/.github/workflows/rust-fmt.yml@4f966b6b71f2376c826fa56a303fa1b6f91d5a89
 
   lint:
-    uses: moorbrook/ci-workflows/.github/workflows/rust-lint.yml@5a86afac0c5b3cffb844449302f25268a14f6693
+    uses: moorbrook/ci-workflows/.github/workflows/rust-lint.yml@4f966b6b71f2376c826fa56a303fa1b6f91d5a89
     with:
       setup-commands: |
         set -e
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}
@@ -46,17 +38,17 @@ jobs:
         echo "LD_LIBRARY_PATH=/opt/or-tools/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >>"$GITHUB_ENV"
 
   test:
-    uses: moorbrook/ci-workflows/.github/workflows/rust-test.yml@5a86afac0c5b3cffb844449302f25268a14f6693
+    uses: moorbrook/ci-workflows/.github/workflows/rust-test.yml@4f966b6b71f2376c826fa56a303fa1b6f91d5a89
     with:
       setup-commands: |
         set -e
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}
@@ -65,23 +57,19 @@ jobs:
         echo "ORTOOLS_PREFIX=/opt/or-tools" >>"$GITHUB_ENV"
         echo "LD_LIBRARY_PATH=/opt/or-tools/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >>"$GITHUB_ENV"
 
-  # Disabled: OR-Tools ships separate Linux / Windows tarballs and cross-
-  # compiling libortools from Linux to MSVC is non-trivial. cpsat-rs's primary
-  # target is Linux/macOS optimization workloads — re-enable if Windows
-  # downstream consumers materialize.
   windows-cross:
     if: false
-    uses: moorbrook/ci-workflows/.github/workflows/rust-windows-cross.yml@5a86afac0c5b3cffb844449302f25268a14f6693
+    uses: moorbrook/ci-workflows/.github/workflows/rust-windows-cross.yml@4f966b6b71f2376c826fa56a303fa1b6f91d5a89
     with:
       setup-commands: |
         set -e
         sudo apt-get update -qq
         sudo apt-get install -y --no-install-recommends protobuf-compiler
         # Pre-built OR-Tools for Ubuntu 24.04 (ubuntu-latest as of 2026).
-        # The release tag (v9.15) and the asset filename version (v9.15.<build>)
-        # differ; the build suffix comes from the actual published asset.
-        OR_TOOLS_TAG=v9.15
-        OR_TOOLS_ASSET_VERSION=v9.15.6755
+        # The release tag (v10.0-rc.1) and the asset filename version
+        # (v10.0.0-rc.1) differ; use the actual published asset name.
+        OR_TOOLS_TAG=v10.0-rc.1
+        OR_TOOLS_ASSET_VERSION=v10.0.0-rc.1
         ARCHIVE=or-tools_amd64_ubuntu-24.04_cpp_${OR_TOOLS_ASSET_VERSION}.tar.gz
         curl -fsSLo /tmp/${ARCHIVE} \
           https://github.com/google/or-tools/releases/download/${OR_TOOLS_TAG}/${ARCHIVE}

@@ -1,25 +1,21 @@
-//! N-Queens: place N queens on an NxN chessboard so that no two attack each other.
-
 use cpsat_rs::prelude::*;
 
 fn main() {
-    let n = 8;
+    let n = 8usize;
+    let max_coord = i64::try_from(n - 1).expect("board size fits i64");
     let mut model = CpModel::new();
 
-    // One variable per row: queens[i] = column of the queen in row i.
     let queens: Vec<IntVar> = (0..n)
-        .map(|i| model.new_int_var(0..=(n - 1), format!("q{i}")))
+        .map(|i| model.new_int_var(0..=max_coord, format!("q{i}")))
         .collect();
 
-    // All queens in different columns.
     model.add_all_different(&queens);
 
-    // All queens on different diagonals.
     let diag1: Vec<IntVar> = (0..n)
         .map(|i| {
-            // diag1[i] = queens[i] + i
-            let d = model.new_int_var(0..=(2 * n - 2), format!("d1_{i}"));
-            model.add((LinearExpr::from(queens[i as usize]) - LinearExpr::from(d) + i).eq(0));
+            let offset = i64::try_from(i).expect("row index fits i64");
+            let d = model.new_int_var(0..=(2 * max_coord), format!("d1_{i}"));
+            model.add((LinearExpr::from(queens[i]) - LinearExpr::from(d) + offset).eq(0));
             d
         })
         .collect();
@@ -27,9 +23,9 @@ fn main() {
 
     let diag2: Vec<IntVar> = (0..n)
         .map(|i| {
-            // diag2[i] = queens[i] - i
-            let d = model.new_int_var(-(n - 1)..=(n - 1), format!("d2_{i}"));
-            model.add((LinearExpr::from(queens[i as usize]) - LinearExpr::from(d) - i).eq(0));
+            let offset = i64::try_from(i).expect("row index fits i64");
+            let d = model.new_int_var((-max_coord)..=max_coord, format!("d2_{i}"));
+            model.add((LinearExpr::from(queens[i]) - LinearExpr::from(d) - offset).eq(0));
             d
         })
         .collect();
@@ -39,10 +35,10 @@ fn main() {
 
     if response.is_feasible() {
         println!("{n}-Queens solution:");
-        for &q in queens.iter().take(n as usize) {
-            let col = response.value(q);
-            let mut row = vec!['.'; n as usize];
-            row[col as usize] = 'Q';
+        for &q in &queens {
+            let col = usize::try_from(response.value(q)).expect("column index fits usize");
+            let mut row = vec!['.'; n];
+            row[col] = 'Q';
             println!("  {}", row.iter().collect::<String>());
         }
     } else {

@@ -1,5 +1,10 @@
 //! `AddAssign` and `Sum` on `LinearExpr`.
 
+#![expect(
+    clippy::float_cmp,
+    reason = "objectives of integer models are exact in f64"
+)]
+
 use cpsat_rs::prelude::*;
 
 #[test]
@@ -36,11 +41,7 @@ fn sum_over_iterators() {
     // Sum of owned vars, borrowed vars, and mapped expressions.
     let total: LinearExpr = vars.iter().copied().sum();
     let total_ref: LinearExpr = vars.iter().sum();
-    let weighted: LinearExpr = vars
-        .iter()
-        .enumerate()
-        .map(|(i, &v)| v * (i as i64 + 1))
-        .sum();
+    let weighted: LinearExpr = (1..).zip(&vars).map(|(i, &v)| v * i).sum();
 
     model.add(total.eq(6));
     model.add(total_ref.le(6));

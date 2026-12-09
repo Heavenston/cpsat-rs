@@ -1,6 +1,11 @@
 //! Constraints taking collections accept any `IntoIterator`: arrays, `&Vec`,
 //! slices, and iterator chains.
 
+#![expect(
+    clippy::float_cmp,
+    reason = "objectives of integer models are exact in f64"
+)]
+
 use cpsat_rs::prelude::*;
 
 #[test]
